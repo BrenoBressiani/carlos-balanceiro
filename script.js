@@ -12,4 +12,12 @@
     });
   }, { threshold: 0.15 });
   els.forEach(function (el) { io.observe(el); });
+
+  var hint = document.querySelector('.scroll-hint');
+  if (hint) {
+    window.addEventListener('scroll', function () {
+      if (window.scrollY > 40) hint.classList.add('is-hidden');
+      else if (window.scrollY < 20) hint.classList.remove('is-hidden');
+    }, { passive: true });
+  }
 })();
